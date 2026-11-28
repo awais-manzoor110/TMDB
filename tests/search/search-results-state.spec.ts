@@ -6,7 +6,7 @@ test.describe("Search Results – Navigation & State", () => {
     await searchResultsPage.expectSearchTitleContains("Inception");
   });
 
-  test("TC-SRCH-05 – Search persistence across categories @high @search @regression", async ({
+  test("TC-SRCH-07: Search persistence across categories @high @search @regression", async ({
     globalSearchPage,
     searchResultsPage,
   }) => {
@@ -29,7 +29,7 @@ test.describe("Search Results – Navigation & State", () => {
     await searchResultsPage.switchCategory("award");
     await searchResultsPage.expectCategorySwitchHaveResults("award", "inception");
   });
-  test("TC-SRCH-06: – Result card → details page integrity @critical @search @regression", async ({
+  test("TC-SRCH-08: Result card → details page integrity @critical @search @regression", async ({
     globalSearchPage,
     searchResultsPage,
   }) => {
@@ -39,7 +39,7 @@ test.describe("Search Results – Navigation & State", () => {
     await searchResultsPage.expectMovieDetailsIntegrity();
   });
   test(
-    "TC-SRCH-07: – Result card → details page integrity -- Failure Case @medium @search @regression",
+    "TC-SRCH-09: Result card → details page integrity -- Failure Case @medium @search @regression",
     {
       annotation: {
         type: "bug",
@@ -54,7 +54,7 @@ test.describe("Search Results – Navigation & State", () => {
       await searchResultsPage.expectMovieDetailsIntegrity();
     },
   );
-  test("TC-SRCH-08 – Back navigation preserves results state @high @search @regression", async ({
+  test("TC-SRCH-10: Back navigation preserves results state @high @search @regression", async ({
     globalSearchPage,
     searchResultsPage,
   }) => {
