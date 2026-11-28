@@ -36,7 +36,8 @@ export class NavigationPage {
   }
 
   async navigateToPage(button: "Next" | "Previous") {
-    await this.page.click(`[aria-label="${button}"]`);
+    // Search keeps a pager in every hidden category panel; getByRole skips hidden ones, so this hits the active panel's pager.
+    await this.page.getByRole("link", { name: button, exact: true }).click();
   }
 
   async expectPageChanged(pageNumber: number) {

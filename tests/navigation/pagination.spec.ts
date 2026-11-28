@@ -8,6 +8,7 @@ test.describe("Pagination", () => {
   }) => {
     await globalSearchPage.search("global search", "Superman");
     await searchResultsPage.expectSearchPageLoaded();
+    await searchResultsPage.switchCategory("movie");
     await navigationPage.navigateToPage("Next");
     await navigationPage.expectPageChanged(2);
     await navigationPage.navigateToPage("Previous");
