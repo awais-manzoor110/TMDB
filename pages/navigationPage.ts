@@ -27,11 +27,20 @@ export class NavigationPage {
   }
 
   async switchLanguage(language: string) {
-    await this.page.locator("li[class='translate'] div").click();
-    await this.page.locator('[aria-labelledby="default_language_popup_label"]').first().click();
+    const languageDropdown = this.page.locator('[aria-labelledby="default_language_popup_label"]').first();
+    // The popup's script loads lazily, so an early click can open nothing; retry until the dropdown shows.
+    await expect(async () => {
+      if (!(await languageDropdown.isVisible())) await this.page.locator("li[class='translate'] div").click();
+      await expect(languageDropdown).toBeVisible({ timeout: 5000 });
+    }).toPass({ timeout: TIMEOUT_MS });
+    await languageDropdown.click();
     await this.page.getByRole("searchbox", { name: "Filter" }).pressSequentially(language, { delay: 100 });
     await this.page.locator("li.k-list-item:visible").filter({ hasText: language }).first().click();
-    await this.page.locator("a.no_click.button.upcase").click();
+    // "Reload Page" posts /set_i18n and then reloads; wait for the new document, not the old page's idle network.
+    await Promise.all([
+      this.page.waitForEvent("load", { timeout: TIMEOUT_MS }),
+      this.page.locator("a.no_click.button.upcase").click(),
+    ]);
     await this.page.waitForLoadState("networkidle", { timeout: TIMEOUT_MS });
   }
 
