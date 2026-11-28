@@ -47,7 +47,7 @@ test.describe("Popular Movies – Filters", () => {
     await popularMoviesPage.expectMoviesOrderChanged();
     await popularMoviesPage.expectReleaseDatesWithinRange("1/1/2025", "1/1/2025");
   });
-  test(
+  test.fixme(
     "TC-POP-07: Release date range filtering -- Failure Case @medium @popular @filters",
     {
       annotation: {

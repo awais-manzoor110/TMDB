@@ -1,4 +1,4 @@
-import { expect, Page } from "@playwright/test";
+import { expect, Page, Response } from "@playwright/test";
 import { clickSearchAndWait, TIMEOUT_MS } from "../utils/helpers";
 
 export class PopularMoviesPage {
@@ -33,20 +33,18 @@ export class PopularMoviesPage {
   }
 
   async expectInfiniteScroll(times: number = 3) {
+    const isItemsResponse = (resp: Response) => resp.url().includes("/discover/movie/items") && resp.status() === 200;
+    // Each wait starts before its action, so Load More's page can't be mistaken for a scroll's page.
     await this.page.mouse.wheel(0, 10000);
-    await this.page.getByRole("link", { name: "Load More" }).click();
-
-    let callCount = 0;
-    this.page.on("response", (response) => {
-      if (response.url().includes("/discover/movie/items") && response.status() === 200) {
-        callCount++;
-      }
-    });
+    await Promise.all([
+      this.page.waitForResponse(isItemsResponse),
+      this.page.getByRole("link", { name: "Load More" }).click(),
+    ]);
     for (let i = 0; i < times; i++) {
-      await this.page.mouse.wheel(0, 10000);
-      await this.page.waitForResponse((resp) => resp.url().includes("/discover/movie/items") && resp.status() === 200);
+      const cardsBefore = await this.movieCards.count();
+      await Promise.all([this.page.waitForResponse(isItemsResponse), this.page.mouse.wheel(0, 10000)]);
+      await expect.poll(() => this.movieCards.count(), { timeout: TIMEOUT_MS }).toBeGreaterThan(cardsBefore);
     }
-    expect(callCount).toEqual(times);
   }
 
   async getMovieNames() {

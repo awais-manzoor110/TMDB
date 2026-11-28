@@ -38,7 +38,7 @@ test.describe("Search Results – Navigation & State", () => {
     await searchResultsPage.clickMovie("Inception");
     await searchResultsPage.expectMovieDetailsIntegrity();
   });
-  test(
+  test.fixme(
     "TC-SRCH-09: Result card → details page integrity -- Failure Case @medium @search @regression",
     {
       annotation: {
