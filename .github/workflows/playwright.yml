@@ -142,7 +142,7 @@ jobs:
           done
 
           if [ "$(ls -A merged-blob-reports 2>/dev/null)" ]; then
-            npx playwright merge-reports --reporter html merged-blob-reports
+            PLAYWRIGHT_JSON_OUTPUT_FILE=results.json npx playwright merge-reports --reporter html,json merged-blob-reports
             mv playwright-report merged-report
           else
             echo "ERROR: No files found in merged-blob-reports directory"
@@ -155,3 +155,6 @@ jobs:
           name: final-html-report
           path: merged-report
           retention-days: 7
+
+      - name: Write test summary
+        run: node utils/generate-test-summary.ts
