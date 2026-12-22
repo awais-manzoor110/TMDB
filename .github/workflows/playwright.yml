@@ -30,7 +30,8 @@ jobs:
             { index: 1, name: "Search Results Navigation and State", file: "tests/search/search-results-state.spec.ts" },
             { index: 2, name: "Navigation", file: "tests/navigation/" },
             { index: 3, name: "Popular Movies Filter Combinations", file: "tests/popular-movies/popular-movies-filters.spec.ts" },
-            { index: 4, name: "Cross Browser Compatibility", file: "tests/cross-browser-compatibility/cross-browser.spec.ts" }
+            { index: 4, name: "Cross Browser Compatibility", file: "tests/cross-browser-compatibility/cross-browser.spec.ts" },
+            { index: 5, name: "Awards", file: "tests/awards/" }
           ]
     steps:
       - name: Checkout repo
